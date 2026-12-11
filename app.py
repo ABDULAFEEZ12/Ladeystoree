@@ -891,6 +891,13 @@ def delete_product(current_admin, product_id):
     flash("Deleted!", "success")
     return redirect(url_for("admin_products"))
 
+@app.route("/admin/delete-all-products", methods=["POST"])
+@token_required
+def delete_all_products(current_admin):
+    result = products_collection.delete_many({})
+    flash(f"Deleted all products ({result.deleted_count}).", "success")
+    return redirect(url_for("admin_products"))
+
 @app.route("/admin/update-order/<reference>", methods=["POST"])
 @token_required
 def update_order(current_admin, reference):

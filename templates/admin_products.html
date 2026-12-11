@@ -36,6 +36,8 @@
     .btn-small { padding: 6px 14px; font-size: 0.65rem; }
     .btn-danger-sm { padding: 6px 10px; font-size: 0.6rem; background: transparent; border: 1px solid #E8A0A0; color: #E8A0A0; cursor: pointer; transition: all 0.2s; }
     .btn-danger-sm:hover { background: #8B4E4E; color: #fff; border-color: #8B4E4E; }
+    .btn-delete-all { border-color: #E8A0A0; color: #E8A0A0; }
+    .btn-delete-all:hover { background: #8B4E4E; color: #fff; border-color: #8B4E4E; }
     .admin-nav-bar { display: flex; gap: 0.25rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border-light); flex-wrap: wrap; }
     .admin-nav-link { display: inline-flex; align-items: center; gap: 8px; padding: 14px 20px; color: var(--ash-dark); text-decoration: none; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; border-bottom: 2px solid transparent; transition: all 0.2s; }
     .admin-nav-link:hover { color: var(--white-pure); }
@@ -97,7 +99,14 @@
 {% include "_admin_header.html" %}
 
   <div class="section">
-    <h2><i class="ri-shirt-line" style="margin-right: 10px;"></i> Products</h2>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;">
+      <h2 style="margin-bottom:0;"><i class="ri-shirt-line" style="margin-right: 10px;"></i> Products</h2>
+      {% if products %}
+      <form method="POST" action="{{ url_for('delete_all_products') }}" onsubmit="return confirm('Delete ALL {{ products|length }} products? This cannot be undone.') && confirm('Are you absolutely sure? Every product will be permanently removed.');">
+        <button type="submit" class="btn btn-delete-all"><i class="ri-delete-bin-2-line"></i> Delete All</button>
+      </form>
+      {% endif %}
+    </div>
     <div class="table-wrapper">
       <table>
         <thead><tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead>
